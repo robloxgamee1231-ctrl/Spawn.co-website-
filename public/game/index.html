@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Spawn — Play</title>
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<style>
+  html, body { margin: 0; height: 100%; background: #05070c; color: #eef2fb; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+  .wrap { height: 100%; display: grid; place-items: center; text-align: center; padding: 24px; }
+  .wrap h1 { font-size: clamp(1.4rem, 4vw, 2.2rem); margin: 0 0 10px; letter-spacing: -0.02em; }
+  .wrap p { color: #9aa6c2; max-width: 520px; margin: 0 0 22px; line-height: 1.55; }
+  .ring { width: 74px; height: 74px; margin: 0 auto 22px; border-radius: 50%; border: 4px solid rgba(184,255,92,.2); border-top-color: #b8ff5c; animation: spin 1.8s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  a.btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 999px; font-weight: 700; text-decoration: none; }
+  .p { background: linear-gradient(135deg, #b8ff5c, #4be37a); color: #0c1606; }
+  .o { border: 1px solid rgba(160,180,220,.3); color: #eef2fb; margin-left: 8px; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div>
+      <div class="ring"></div>
+      <h1>Loading Spawn…</h1>
+      <p id="msg">Setting up the browser build. If this screen stays up, the web build hasn't been added yet — drop the APK into the repo and we'll unpack it from there.</p>
+      <p style="margin-bottom:0">
+        <a class="btn p" href="/">← Back to site</a>
+        <a class="btn o" href="/apk/">Get the APK</a>
+      </p>
+    </div>
+  </div>
+  <script>
+    // If the ported build writes itself into /game/play.html (or index-game.html) we navigate to it.
+    // Until then, show a helpful loading/holding message.
+    (function () {
+      var candidates = ['./play.html', './build/index.html', './game.html', './index-game.html'];
+      var i = 0;
+      function next() {
+        if (i >= candidates.length) return;
+        var url = candidates[i++];
+        fetch(url, { method: 'HEAD', cache: 'no-store' })
+          .then(function (r) { if (r.ok) { location.replace(url); } else { next(); } })
+          .catch(next);
+      }
+      next();
+    })();
+  </script>
+</body>
+</html>

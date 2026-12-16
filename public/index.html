@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Spawn — Play in your browser</title>
+  <meta name="description" content="Spawn brings the APK experience to the web. Play instantly in your browser — no download, no install. Android APK still available for offline play." />
+  <meta name="theme-color" content="#0a0d16" />
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preload" as="image" href="/assets/hero.jpg" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav" id="nav">
+    <div class="nav-inner">
+      <a class="brand" href="/" aria-label="Spawn home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <circle cx="16" cy="16" r="12.5" stroke="url(#g)" stroke-width="3.5"/>
+            <circle cx="16" cy="16" r="5" fill="url(#g)"/>
+            <defs>
+              <linearGradient id="g" x1="4" y1="4" x2="28" y2="28" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#b8ff5c"/>
+                <stop offset="1" stop-color="#4be37a"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="brand-text">SPAWN</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#about">About</a>
+        <a href="#play">Play</a>
+        <a href="#features">Features</a>
+        <a href="#download">Download</a>
+        <a href="#port">The port</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn-ghost btn-sm" href="#download">Get APK</a>
+        <a class="btn btn-primary btn-sm" href="#play">Play now</a>
+        <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <div class="hero-bg" role="presentation">
+        <img src="/assets/hero.jpg" alt="" fetchpriority="high" />
+        <div class="hero-fade"></div>
+      </div>
+      <div class="hero-content">
+        <p class="eyebrow"><span class="dot"></span> Now in browser — no install required</p>
+        <h1>Spawn,<br /><span class="grad">in your browser.</span></h1>
+        <p class="lede">
+          The same world from the Android APK, rebuilt to run on the open web.
+          Click a link, step through the portal, and play on any device — phone, tablet, or desktop.
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-primary btn-lg" href="#play">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+            Play in browser
+          </a>
+          <a class="btn btn-outline btn-lg" href="#download" id="heroDownload">Download APK</a>
+        </div>
+        <ul class="hero-stats" aria-label="Highlights">
+          <li><strong>0 MB</strong><span>install to play</span></li>
+          <li><strong>Any device</strong><span>phone · desktop · tablet</span></li>
+          <li><strong>Instant</strong><span>one link to share</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker">What is Spawn</p>
+          <h2>A whole world, one click away.</h2>
+          <p class="sub">Spawn started life as an Android app. This site is its browser home — the same game, playable without the APK.</p>
+        </div>
+
+        <div class="cards cards-3">
+          <article class="card">
+            <div class="card-ico lime">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H4z M2 20h20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h3>Play in the tab</h3>
+            <p>No store, no sideloading, no storage warnings. Spawn runs straight in a modern browser at full speed.</p>
+          </article>
+          <article class="card">
+            <div class="card-ico violet">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z M3.6 9h16.8 M3.6 15h16.8 M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+            </div>
+            <h3>Share one link</h3>
+            <p>Send friends a URL instead of an APK file. They open it and they're in the world — on whatever they're holding.</p>
+          </article>
+          <article class="card">
+            <div class="card-ico amber">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4v5c0 4.6-3.2 7.9-8 9-4.8-1.1-8-4.4-8-9V7l8-4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 12l2.2 2.2L15.5 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h3>Same game, safer path</h3>
+            <p>No "install from unknown sources" prompt. The web version keeps the fun and drops the sideloading friction.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLAY -->
+    <section class="section section-alt" id="play">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker">Play</p>
+          <h2>Step through the portal.</h2>
+          <p class="sub" id="playSub">The browser port loads right here once the APK has been unpacked and the web build is wired in.</p>
+        </div>
+
+        <div class="stage" id="stage">
+          <div class="stage-frame">
+            <div class="stage-bar">
+              <span class="dots"><i></i><i></i><i></i></span>
+              <span class="stage-url">spawn · browser port</span>
+              <a class="stage-open" href="/game/" id="stageOpen" target="_blank" rel="noopener" hidden>Open fullscreen ↗</a>
+            </div>
+            <div class="stage-body" id="stageBody">
+              <!-- Filled by main.js depending on whether /game/ exists -->
+              <div class="stage-empty">
+                <div class="portal" aria-hidden="true"><span></span></div>
+                <h3 id="stageTitle">Port in progress</h3>
+                <p id="stageCopy">Upload your APK to the repo and the web build lands here. Until then, the desktop portal above is just a picture — sorry.</p>
+                <div class="stage-actions">
+                  <a class="btn btn-outline" href="#port">See how the port works</a>
+                  <a class="btn btn-primary" href="#download">Get the APK</a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="stage-meta">
+            <span class="pill" id="pillStatus"><i class="p-dot"></i> <span>Waiting for APK upload</span></span>
+            <span class="pill pill-dim" id="pillEngine">Engine: detecting…</span>
+            <span class="pill pill-dim" id="pillSize">Build: —</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker">Features</p>
+          <h2>Built for the browser, true to the APK.</h2>
+          <p class="sub">Everything that made the app worth keeping, reworked for the web.</p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature">
+            <span class="f-ico">⚡</span>
+            <h3>Instant load</h3>
+            <p>Streamed assets and cached game files mean the first step into the world is fast, and return visits are nearly instant.</p>
+          </article>
+          <article class="feature">
+            <span class="f-ico">📱</span>
+            <h3>Touch &amp; keyboard</h3>
+            <p>On-screen controls on phones and tablets, keyboard and mouse on desktop. Same game, native-feeling input everywhere.</p>
+          </article>
+          <article class="feature">
+            <span class="f-ico">🎮</span>
+            <h3>Fullscreen mode</h3>
+            <p>Hit the open button and Spawn fills the screen like an app. On Android, install it to your home screen for a standalone window.</p>
+          </article>
+          <article class="feature">
+            <span class="f-ico">🔄</span>
+            <h3>Always current</h3>
+            <p>Web releases update the moment you refresh — no waiting on app stores, no manually updating an APK file.</p>
+          </article>
+          <article class="feature">
+            <span class="f-ico">🔗</span>
+            <h3>Shareable worlds</h3>
+            <p>Every play session has a link. Drop it in a chat and friends join from any device without installing anything.</p>
+          </article>
+          <article class="feature">
+            <span class="f-ico">🛡️</span>
+            <h3>No sideloading</h3>
+            <p>The browser version sidesteps "unknown sources" warnings entirely. Safer for you and for anyone you share it with.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- DOWNLOAD -->
+    <section class="section section-alt" id="download">
+      <div class="container">
+        <div class="download-wrap">
+          <div class="download-copy">
+            <p class="kicker">Android APK</p>
+            <h2>Prefer the original app?</h2>
+            <p class="sub">The Android build is still available here. Same world, offline-friendly, and it installs as a real app.</p>
+            <ul class="checks">
+              <li>Signed APK for modern Android devices</li>
+              <li>Works offline once installed</li>
+              <li>Installs in seconds — allow "unknown sources" when prompted</li>
+            </ul>
+          </div>
+
+          <div class="download-card" id="downloadCard">
+            <div class="apk-head">
+              <div class="apk-ico" aria-hidden="true">
+                <svg viewBox="0 0 48 48"><rect x="8" y="8" width="32" height="32" rx="7" fill="none" stroke="currentColor" stroke-width="3"/><path d="M24 34V16m0 0l-6 6m6-6l6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div>
+                <h3 id="apkName">No APK uploaded yet</h3>
+                <p class="apk-sub" id="apkSub">Add your .apk to the repo (see steps below) and the button will switch on automatically.</p>
+              </div>
+            </div>
+            <div class="apk-meta" id="apkMeta" hidden>
+              <div><span>File size</span><strong id="apkSize">—</strong></div>
+              <div><span>Version</span><strong id="apkVersion">—</strong></div>
+              <div><span>Package</span><strong id="apkPkg">—</strong></div>
+            </div>
+            <div class="apk-actions">
+              <a class="btn btn-primary btn-lg btn-block is-disabled" id="apkDownload" href="#" aria-disabled="true">Download APK</a>
+              <a class="btn btn-outline btn-block" href="/apk/" id="apkBrowse" hidden>Browse all APK uploads</a>
+            </div>
+            <p class="fineprint" id="apkFine">Android 8.0+ · ~size shown after upload</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PORT / HOW -->
+    <section class="section" id="port">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker">The port</p>
+          <h2>From APK to browser, explained.</h2>
+          <p class="sub">Not every Android app ports the same way. The first step is opening the APK and seeing what's inside.</p>
+        </div>
+
+        <ol class="steps">
+          <li class="step">
+            <span class="step-num">1</span>
+            <div>
+              <h3>Unpack the APK</h3>
+              <p>An APK is a zip archive. We read its manifest, permissions and the contents of <code>assets/</code>, <code>lib/</code> and <code>res/</code> to see what kind of app it is.</p>
+            </div>
+          </li>
+          <li class="step">
+            <span class="step-num">2</span>
+            <div>
+              <h3>Identify the engine</h3>
+              <p>A WebView/Cordova app is mostly HTML and ships straight to the web. Unity/Godot/Unreal games need a different route — a web export of the project, or an HTML5 rebuild.</p>
+            </div>
+          </li>
+          <li class="step">
+            <span class="step-num">3</span>
+            <div>
+              <h3>Build the web version</h3>
+              <p>The extracted game or app becomes a static web build served from this site at <code>/game/</code>, with touch controls and fullscreen support added where needed.</p>
+            </div>
+          </li>
+          <li class="step">
+            <span class="step-num">4</span>
+            <div>
+              <h3>Ship both</h3>
+              <p>This site hosts the playable browser version and the original APK side by side, so nothing is lost and nothing needs sideloading.</p>
+            </div>
+          </li>
+        </ol>
+
+        <div class="callout">
+          <div class="callout-ico" aria-hidden="true">📦</div>
+          <div>
+            <h3>Got your APK ready?</h3>
+            <p>Upload it to this repo (under 100 MB) as <code>Spawn.apk</code> in the <code>apk/</code> folder — or attach it in the chat. This page picks it up automatically.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section section-alt" id="faq">
+      <div class="container narrow">
+        <div class="section-head">
+          <p class="kicker">FAQ</p>
+          <h2>Questions, answered.</h2>
+        </div>
+        <details class="qa" open>
+          <summary>Is the browser version the same as the APK?</summary>
+          <p>It's the same game and content, rebuilt to run in a web browser. The mobile APK is still available if you prefer an installable app.</p>
+        </details>
+        <details class="qa">
+          <summary>Do I need to install anything?</summary>
+          <p>No. Open the play page in a modern browser (Chrome, Safari, Firefox, Edge) and you're in. On Android or iPhone you can use "Add to Home Screen" to launch it like an app.</p>
+        </details>
+        <details class="qa">
+          <summary>Why is the APK still offered?</summary>
+          <p>Some people want the app icon, offline play, or already share the APK with friends. Keeping it here makes both paths available from one place.</p>
+        </details>
+        <details class="qa">
+          <summary>Is the APK safe to download from here?</summary>
+          <p>It's the file you provide. Always make sure it's your own build or from a trusted source before sideloading it to a device.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+      <div class="container cta-inner">
+        <h2>Ready to play?</h2>
+        <p>Two ways in. Pick one — or both.</p>
+        <div class="hero-cta center">
+          <a class="btn btn-primary btn-lg" href="#play">▶ Play in browser</a>
+          <a class="btn btn-outline btn-lg" href="#download">Download APK</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="/">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="12.5" stroke="#b8ff5c" stroke-width="3.5"/><circle cx="16" cy="16" r="5" fill="#b8ff5c"/></svg>
+          </span>
+          <span class="brand-text">SPAWN</span>
+        </a>
+        <p>The Spawn experience, on the open web. Built from the Android APK, made for every screen.</p>
+      </div>
+      <div class="footer-cols">
+        <div>
+          <h4>Site</h4>
+          <a href="#about">About</a>
+          <a href="#play">Play</a>
+          <a href="#features">Features</a>
+          <a href="#download">Download APK</a>
+        </div>
+        <div>
+          <h4>Learn</h4>
+          <a href="#port">The port</a>
+          <a href="#faq">FAQ</a>
+          <a href="/apk/">APK files</a>
+        </div>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span id="year">2026</span> Spawn web port.</span>
+      <span class="footer-note">Fan-made browser port · original Android app by its respective authors.</span>
+    </div>
+  </footer>
+
+  <script src="/main.js" defer></script>
+</body>
+</html>

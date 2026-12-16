@@ -1,0 +1,32 @@
+# Dependencies
+node_modules/
+
+# Local env / secrets
+.env
+.env.*
+!.env.example
+
+# Build output
+dist/
+build/
+
+# APK / archive uploads kept in the repo for reference
+# (small files only — keep under 100 MB; large ones go in /apk which is served, not committed)
+*.apk
+*.aab
+*.xapk
+*.apks
+*.obb
+
+# Misc
+.DS_Store
+*.log
+
+# Python bytecode
+__pycache__/
+*.pyc
+
+# Allow local test fixtures but not stray archives at root
+/*.apk
+/*.aab
+/*.zip

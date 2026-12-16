@@ -1,0 +1,15 @@
+{
+  "name": "spawn-co-website",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Website for the Spawn browser port: landing page, play link, and APK download.",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/dev-server.mjs",
+    "start": "node scripts/dev-server.mjs",
+    "inspect:apk": "python3 scripts/inspect_apk.py"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
